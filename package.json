@@ -1,0 +1,16 @@
+{
+  "name": "dibs",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "update": "node scripts/update.mjs",
+    "push": "node scripts/push.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "web-push": "^4.0.0"
+  }
+}

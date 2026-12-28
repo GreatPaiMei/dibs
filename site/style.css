@@ -1,0 +1,72 @@
+@font-face{font-family:"Public Sans";src:url(fonts/public-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Paper white, the blue printed inside bank envelopes, and forwarding-sticker yellow. */
+:root{color-scheme:light dark;
+  --paper:light-dark(#fff,#121a33);--raise:light-dark(#fff,#1b2648);--ink:light-dark(#16203f,#eef1fb);--soft:light-dark(#53607f,#a9b4d6);
+  --rule:light-dark(#d3daec,#33406b);--blue:light-dark(#2f55c8,#8fabff);--on-blue:light-dark(#fff,#121a33);--tint:light-dark(#e9eefb,#24315c);
+  --sticker:#ffc928;--on-sticker:#2b2200}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "Public Sans",system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+h1,h2,h3,p,ol,ul{margin:0}
+h2{font-size:21px;line-height:1.2;font-weight:750;margin-top:36px}
+a{color:var(--blue)}
+button,input{font:inherit;color:inherit}
+button,.button{display:inline-block;min-height:44px;padding:9px 16px;border:1.5px solid var(--blue);border-radius:4px;background:transparent;color:var(--blue);font-weight:650;text-align:center;text-decoration:none;cursor:pointer}
+.main{background:var(--blue);color:var(--on-blue)}
+:focus-visible{outline:3px solid var(--sticker);outline-offset:2px}
+input:not([type=checkbox]){width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--rule);border-radius:4px;background:var(--raise)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue);flex:none}
+
+/* The inside of a security envelope, with an address window */
+header{padding:calc(22px + env(safe-area-inset-top)) 16px 26px;background-color:#2f55c8;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Cpath d='M0 4q7-7 14 0t14 0M0 12q7-7 14 0t14 0M0 8q7 7 14 0t14 0M0 16q7 7 14 0t14 0M0 0q7 7 14 0t14 0' fill='none' stroke='%23fff' stroke-opacity='.42'/%3E%3C/svg%3E")}
+.window{max-width:608px;margin:auto;min-height:148px;padding:18px 20px;background:var(--raise);border-radius:14px;box-shadow:inset 0 2px 5px rgb(20 35 90/.28);display:grid;align-content:center;gap:4px}
+.window h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.window p{color:var(--soft)}
+main{max-width:640px;margin:auto;padding:0 16px}
+
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 0 12px}
+.seg{display:flex}
+.seg button{border-radius:4px 0 0 4px}.seg button+button{border-radius:0 4px 4px 0;border-left:0}
+.seg [aria-pressed=true]{background:var(--blue);color:var(--on-blue)}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px}
+.nudge{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--tint);padding:12px 14px;border-radius:4px}
+.nudge a{flex:none}
+
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--rule);border-radius:0;color:var(--ink);text-align:left;font-weight:400}
+.item b{font-size:17px;line-height:1.3;font-weight:700}
+.item p{grid-column:1/-1;color:var(--soft);font-size:15px}
+.item .pay{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
+.due{align-self:start;font-size:14px;font-weight:650;white-space:nowrap;padding:2px 0}
+.due.soon{background:var(--sticker);color:var(--on-sticker);padding:2px 8px;border-radius:2px}
+.more{margin:18px 0;width:100%}
+.empty{padding:28px 0}.empty b{display:block;font-size:19px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{border-color:var(--rule);color:var(--ink);font-weight:500;padding:7px 13px}
+.chips [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on-blue);font-weight:650}
+.inline{display:flex;gap:8px}.inline button{flex:none}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:14px}
+.fields label{font-weight:600;font-size:15px;display:grid;gap:4px;align-content:start}.wide{grid-column:1/-1}
+#you p,#sheet p{margin-top:6px}
+ol{padding-left:22px;margin:12px 0 16px}li{margin:6px 0;padding-left:4px}
+.small{font-size:14px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.stackb{display:grid;gap:10px;margin-top:16px}
+
+nav{position:fixed;inset:auto 0 0;display:flex;background:var(--raise);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav a{flex:1;padding:18px 4px;text-align:center;color:var(--soft);font-weight:600;text-decoration:none;border-top:3px solid transparent;margin-top:-1px}
+nav [aria-current]{color:var(--blue);border-color:var(--blue)}
+footer{margin:40px 0 24px;font-size:14px;color:var(--soft);display:grid;gap:6px}
+
+dialog{width:100%;max-width:640px;max-height:92dvh;margin:auto auto 0;padding:0;border:0;border-radius:14px 14px 0 0;background:var(--raise);color:var(--ink)}
+dialog::backdrop{background:rgb(10 18 50/.55)}
+#sheet-body{padding:18px 18px calc(22px + env(safe-area-inset-bottom))}
+#sheet h2{margin:0;font-size:24px}#sheet h3{font-size:17px;margin-top:22px}
+.top{display:flex;gap:12px;justify-content:space-between;align-items:start}.top button{flex:none}
+dl{margin:16px 0 0;border-top:1px solid var(--rule)}dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--rule)}
+dt{color:var(--soft)}dd{margin:0;font-weight:550}
+details{margin-top:18px}summary{font-weight:650;color:var(--blue);min-height:44px;padding:10px 0;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:11px 16px;border-radius:4px;font-weight:600;max-width:calc(100% - 32px);width:max-content;z-index:9}
+#toast:empty{display:none}
+[hidden]{display:none!important}

@@ -1,0 +1,14 @@
+{
+  "name": "Dibs settlement alerts",
+  "short_name": "Dibs",
+  "description": "Finds class action settlements you can claim and tells you when new ones open.",
+  "id": "./", "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2f55c8",
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

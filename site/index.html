@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dibs</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#2f55c8">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dibs">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="window" id="window"><h1>Dibs</h1><p>Loading settlements</p></div>
+</header>
+
+<main>
+  <section id="find">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Which settlements to show">
+        <button id="show-mine" aria-pressed="true">For you</button>
+        <button id="show-all" aria-pressed="false">All open</button>
+      </div>
+      <label class="tick"><input type="checkbox" id="no-proof"> No proof needed</label>
+      <input type="search" id="search" placeholder="Search a company or topic" aria-label="Search settlements">
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="claims" hidden></section>
+
+  <section id="you" hidden>
+    <h2>Companies you have dealt with</h2>
+    <p>Bought from, had an account with, worked for, or got a breach notice from.</p>
+    <div id="brands" class="chips"></div>
+    <form id="add-brand" class="inline">
+      <input id="brand" placeholder="Add another company" aria-label="Add another company" autocomplete="off" maxlength="60">
+      <button>Add</button>
+    </form>
+
+    <h2>Topics to include</h2>
+    <p>Broad, so expect more that do not apply to you.</p>
+    <div id="topics" class="chips"></div>
+    <label class="tick"><input type="checkbox" id="easy"> Leave out settlements that require proof</label>
+
+    <h2>Alerts</h2>
+    <div id="alerts"></div>
+
+    <h2>Your details for claim forms</h2>
+    <p>Kept on this phone only. Never add a Social Security or bank number here.</p>
+    <form id="me" class="fields">
+      <label>First name<input id="first" autocomplete="given-name"></label>
+      <label>Middle initial<input id="middle" autocomplete="additional-name"></label>
+      <label class="wide">Last name<input id="last" autocomplete="family-name"></label>
+      <label class="wide">Email<input id="email" type="email" autocomplete="email"></label>
+      <label class="wide">Phone<input id="phone" type="tel" autocomplete="tel"></label>
+      <label class="wide">Street address<input id="address1" autocomplete="address-line1"></label>
+      <label class="wide">Apartment or unit<input id="address2" autocomplete="address-line2"></label>
+      <label class="wide">City<input id="city" autocomplete="address-level2"></label>
+      <label>State<input id="state" autocomplete="address-level1" maxlength="2" placeholder="GA" autocapitalize="characters"></label>
+      <label>ZIP code<input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10"></label>
+    </form>
+
+    <h2>Autofill button</h2>
+    <p>A bookmark that types the details above into a claim form in Safari or Chrome. It never answers questions, signs or submits.</p>
+    <ol>
+      <li>Fill in your details, then copy the button code.</li>
+      <li>In your browser, bookmark any page and name it <b>Dibs autofill</b>.</li>
+      <li>Edit that bookmark, clear its address, and paste the code there.</li>
+      <li>On a claim form, open the bookmark in Safari. In Chrome, type its name in the address bar and tap it.</li>
+    </ol>
+    <button class="main" id="copy-fill">Copy the button code</button>
+    <p class="small">Copy it again if your details change. The code contains them, so do not share it.</p>
+
+    <h2>Backup</h2>
+    <p>Save your picks, details and claims to a file, or load them on another phone.</p>
+    <div class="row"><button id="export">Save a backup</button><button id="import">Load a backup</button></div>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+  </section>
+
+  <footer>
+    <p>Settlement data by <a href="https://settlesignal.com/" target="_blank" rel="noopener">SettleSignal</a>. <span id="updated"></span></p>
+    <p>Dibs is not a law firm or a settlement administrator. The official notice decides who qualifies, how much is paid and when claims close.</p>
+  </footer>
+</main>
+
+<nav aria-label="Main">
+  <a href="#find">Find</a><a href="#claims">My claims</a><a href="#you">You</a>
+</nav>
+
+<dialog id="sheet" aria-labelledby="sheet-title"><div id="sheet-body"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="core.js"></script>
+<script src="autofill.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
